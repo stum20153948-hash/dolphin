@@ -34,23 +34,21 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK, NDK 30 & CMake
+      - name: Set up Android SDK 36, NDK 30 & CMake
         uses: android-actions/setup-android@v3
         with:
           packages: >
             platform-tools
+            platforms;android-36
             build-tools;35.0.0
             ndk;30.0.15729638
             cmake;3.22.1
 
-      - name: Accept licenses and install Android SDK 37
-        run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-37"
-
-      - name: Align Dolphin Gradle NDK configuration
+      - name: Align Dolphin Gradle SDK configuration
         run: |
           GRADLE_FILE="Source/Android/app/build.gradle.kts"
+          sed -i 's/compileSdk = 37/compileSdk = 36/g' "$GRADLE_FILE"
+          sed -i 's/targetSdk = 37/targetSdk = 36/g' "$GRADLE_FILE"
           sed -i 's/ndkVersion = ".*"/ndkVersion = "30.0.15729638"/g' "$GRADLE_FILE"
           grep -nE "compileSdk|targetSdk|ndkVersion" "$GRADLE_FILE" | head -n 10
 
