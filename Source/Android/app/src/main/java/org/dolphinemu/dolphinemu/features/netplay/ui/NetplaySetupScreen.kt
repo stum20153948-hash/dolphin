@@ -106,7 +106,7 @@ fun NetplaySetupScreen(
     val localNetworkPermissionState: PermissionState? =
         if (
             connectionType is ConnectionType.DirectConnection &&
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
         ) {
             rememberPermissionState(Manifest.permission.ACCESS_LOCAL_NETWORK) { _ ->
                 // Try to connect even if the user denied the permission. The warning is on screen
@@ -430,7 +430,7 @@ private fun LocalNetworkPermissionInfo(
 ) {
     if (
         connectionType is ConnectionType.DirectConnection &&
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
     ) {
         val context = LocalContext.current
 
